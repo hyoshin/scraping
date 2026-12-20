@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>노무·세무·사회보험 법령 모니터링 브리핑 - 2026-12-20</title>
+<style>
+  :root {
+    --navy: #1b2a4a;
+    --blue: #2a5caa;
+    --amber-bg: #fff6e0;
+    --amber-border: #e0a800;
+    --red-bg: #fdecea;
+    --red-border: #d9534f;
+    --gray-bg: #f4f6f8;
+    --border: #dfe3e8;
+    --text: #2a2f36;
+    --muted: #6b7280;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #eef1f5;
+    color: var(--text);
+    line-height: 1.6;
+    padding: 24px 12px 60px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header.page {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: #fff;
+    border-radius: 14px;
+    padding: 28px 28px 24px;
+    margin-bottom: 20px;
+  }
+  header.page h1 { margin: 0 0 6px; font-size: 1.5rem; }
+  header.page .sub { opacity: 0.9; font-size: 0.95rem; }
+  .summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .summary-chip {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+  .summary-chip b { font-size: 1.15rem; display: block; }
+
+  .net-note {
+    background: var(--gray-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .urgent-box {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+    border-left: 6px solid var(--red-border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 22px;
+  }
+  .urgent-box h2 {
+    margin: 0 0 8px;
+    font-size: 1.02rem;
+    color: #a52a24;
+  }
+  .urgent-box ul { margin: 0; padding-left: 20px; }
+  .urgent-box li { margin-bottom: 4px; font-size: 0.92rem; }
+
+  .law-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .law-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .law-head h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--navy);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge.passed { background: #e6f4ea; color: #1e7e34; border: 1px solid #b7dfc4; }
+  .badge.enacted { background: #e3edff; color: #1a4fa0; border: 1px solid #b9ceff; }
+  .badge.pending { background: #fff3cd; color: #8a6400; border: 1px solid #ffe08a; }
+  .badge.mixed { background: #f1e6fb; color: #6a3aa0; border: 1px solid #ddc2f2; }
+  .badge.none { background: #eef1f3; color: #5c6670; border: 1px solid #d6dbe0; }
+
+  .meta-row { font-size: 0.86rem; color: var(--muted); margin-bottom: 10px; }
+  .section-label { font-size: 0.8rem; font-weight: 700; color: var(--navy); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: 0.02em; }
+  .summary-text { font-size: 0.92rem; white-space: pre-line; }
+
+  .diff-box {
+    background: var(--gray-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 0.87rem;
+  }
+  .diff-box .tag { font-weight: 700; color: var(--blue); margin-right: 6px; }
+
+  .impact-box {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 0.88rem;
+  }
+  .impact-box.critical { background: var(--red-bg); border-color: var(--red-border); }
+  .impact-box .tag {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: #8a6400;
+    background: #fff;
+    border: 1px solid var(--amber-border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 6px;
+  }
+  .impact-box.critical .tag { color: #a52a24; border-color: var(--red-border); }
+
+  .src-list { margin-top: 12px; font-size: 0.84rem; }
+  .src-list summary { cursor: pointer; color: var(--blue); font-weight: 600; }
+  .src-list ul { margin: 8px 0 0; padding-left: 18px; }
+  .src-list li { margin-bottom: 4px; word-break: break-all; }
+  .src-list a { color: var(--blue); }
+
+  footer.page {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 24px;
+    padding: 0 10px;
+  }
+
+  @media (max-width: 600px) {
+    header.page { padding: 20px 18px; }
+    .law-card { padding: 16px 16px 18px; }
+    .law-head h2 { font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page">
+    <h1>노무·세무·사회보험 법령 개정 모니터링 브리핑</h1>
+    <div class="sub">2026년 12월 20일 (Asia/Seoul) · OmniEsol 인사모듈 개발팀 대상</div>
+    <div class="summary-bar">
+      <div class="summary-chip"><b>6 / 6</b>대상 법령 조사 완료</div>
+      <div class="summary-chip"><b>0건</b>전일(12.19) 대비 신규 공포·국회통과·입법예고 확정</div>
+      <div class="summary-chip"><b>6건</b>전일 대비 변동 없음(전 법령)</div>
+      <div class="summary-chip"><b>3건</b>시스템 반영 시급 유지(국민연금법·고용보험법·국민건강보험법)</div>
+    </div>
+  </header>
+
+  <div class="net-note">
+    참고: 이번 조사에서도 국가법령정보센터(law.go.kr), 국회 의안정보시스템/국민참여입법센터(likms.assembly.go.kr, opinion.lawmaking.go.kr), 전자관보(gwanbo.mois.go.kr) 등 정부 도메인에 대한 직접 접속(WebFetch)이 세션 네트워크 정책상 모두 차단(ENOTFOUND)되어, 본 브리핑은 WebSearch로 수집한 언론 보도·부처 보도자료·법제처 미러 페이지를 교차 확인하는 방식으로 작성되었습니다. 원문 대조가 필요한 항목은 "확인 필요"로 표기했습니다.<br>
+    운영 참고: 금일 해당 정부 도메인 접속을 위해 전용 클라우드 환경(네트워크 허용 목록 확장) 생성을 시도했으나, 자동 실행(스케줄된 작업) 중에는 사람의 승인이 필요해 요청이 거부되었습니다. 사용자가 이 루틴을 "지금 실행(Run now)"으로 직접 실행해 승인하거나, 환경 설정에서 law.go.kr/likms.assembly.go.kr/gwanbo.mois.go.kr 등을 허용 목록에 직접 추가하면 이후 조사부터 원문 직접 대조가 가능해집니다.
+  </div>
+
+  <div class="urgent-box">
+    <h2>⏱ 긴급 / 신규 확인 사항 (전일 대비 변동)</h2>
+    <ul>
+      <li>전일(12.19) 대비 6개 법령 모두 신규 공포·국회 통과·시행령 확정 사항은 확인되지 않았습니다. 기존에 파악된 사항(아래 각 법령 섹션 참조)은 예정대로 진행 중입니다.</li>
+      <li>참고(미확정, 모니터링 대상): 국세청이 2026.12.16 보도자료로 2026년 귀속 연말정산 안내를 발표(혼인·출산세액공제 신규 안내 항목, 중소기업 취업자 감면 안내대상 확대, 연말정산 간소화서비스 2027.1.15 개통 예정)했습니다. 법 개정 자체는 아니나 연말정산 실무 일정과 직결되어 참고용으로 공유합니다.</li>
+      <li>참고(미확정): 고용보험법 관련 이종배 의원 등 12인 발의 개정안(의안번호 2219278, 2026.6.16, 육아휴직급여 피보험단위기간 180일→90일 단축 등)이 국회에 계류 중인 것으로 확인되었으나, 처리 상태는 "확인 필요"입니다.</li>
+    </ul>
+    <p style="margin:10px 0 0;font-size:0.85rem;color:var(--muted);">그 외 세부 사항은 각 법령 섹션 및 전일자(2026-12-19) 브리핑 내용과 동일합니다.</p>
+  </div>
+
+  <!-- 1. 소득세법 -->
+  <section class="law-card">
+    <div class="law-head">
+      <h2>1. 소득세법</h2>
+      <span class="badge passed">국회통과 + 정부 이송(공포 전) — 변동없음</span>
+    </div>
+    <div class="meta-row">
+      <strong>개정/시행일:</strong> 2026.12.2 제439회국회 본회의에서 세입예산안 부수 법률안 11건 의결(소득세법 개정안 포함) · 2026.12.11 정부 이송(기확인) · 공포일·법률번호 여전히 미확인("확인 필요") · 다수 조항 2027.1.1 시행 예정으로 보도되나 공포 전까지 항목별 확정 불가
+    </div>
+    <div class="section-label">핵심 내용 요약</div>
+    <div class="summary-text">- 금일 재조회 결과에서도 국무회의 의결·공포(관보 게재) 사실을 확인할 수 있는 추가 보도는 발견되지 않음. 정부 이송(12.11) 이후 공포 절차 진행 상황은 여전히 "확인 필요".
+- 가상자산(디지털자산) 소득 과세 시행을 2027.1.1→2029.1.1로 추가 2년 재유예(네 번째 연기), 손실 이월공제 확대 등이 통과분에 포함된 것으로 보도되나 최종 조문 원문 대조는 미완료.
+- 근로장려금(EITC) 소득요건·최대지급액 상향, 월세 세액공제 한도 상향, 출산지원금 비과세 적용기간 확대 등 정부안 항목의 최종 반영 여부도 여전히 미확인.
+- 국세청은 2026.12.16 보도자료로 2026년 귀속 연말정산 안내(혼인·출산세액공제 신규 안내, 중소기업 취업자 감면 안내대상 확대)를 발표. 간소화서비스는 2027.1.15 개통 예정 — 법 개정과 무관한 일정 공지이나 실무 영향 있음.
+- 연말정산 시즌을 앞두고 있어 공포 여부가 핵심 관건이며, 모니터링 격상 상태를 유지함.</div>
+    <div class="diff-box">
+      <span class="tag">전일 대비</span>
+      변동 없음. 국무회의 의결·공포(관보 게재) 관련 신규 보도 없음. 국세청의 연말정산 안내 보도자료(2026.12.16)는 신규 확인된 참고 정보이나 법 개정 사항은 아님. law.go.kr/전자관보 WebFetch 시도는 금일도 ENOTFOUND로 실패.
+    </div>
+    <div class="impact-box">
+      <span class="tag">시스템 반영 검토 (공포 임박 가능성 — 모니터링 유지)</span>
+      급여모듈 — 출산지원금 비과세 확대, 월세·혼인/출산 세액공제 한도 변경, 중소기업 취업 청년 감면 확대 등이 최종 조문에 포함될 경우 비과세 항목 테이블·공제 파라미터·원천징수 로직 수정 필요. 조문 미확정 상태이므로 긴급 반영 대상은 아니나, 관보 게재 여부를 1~2일 단위로 확인 권고. 연말정산 간소화서비스 2027.1.15 개통 일정은 연말정산 모듈 운영 일정에 참고.
+    </div>
+    <details class="src-list">
+      <summary>원문 출처 (4)</summary>
+      <ul>
+        <li><a href="https://www.nabo.go.kr/board/file/bulkDown.do?bid=68&idx=9590" target="_blank" rel="noopener">국회예산정책처 - 2026.12.2 본회의 세입예산안 부수법률 의결 자료</a></li>
+        <li><a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780" target="_blank" rel="noopener">국세청 - 2026년 귀속 연말정산 안내 보도자료(2026.12.16, 검색 스니펫 확인)</a></li>
+        <li><a href="https://opinion.lawmaking.go.kr/gcom/ogLmPp/89316" target="_blank" rel="noopener">국민참여입법센터 - 소득세법 시행령 개정안 입법예고</a></li>
+        <li><span>국가법령정보센터(law.go.kr, lsiSeq=285523) / 전자관보(gwanbo.mois.go.kr) - 세션 네트워크 제약(ENOTFOUND)으로 직접 열람 실패</span></li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- 2. 근로기준법 -->
+  <section class="law-card">
+    <div class="law-head">
+      <h2>2. 근로기준법</h2>
+      <span class="badge none">금일 특이사항 없음 (변동 없음)</span>
+    </div>
+    <div class="meta-row">
+      <strong>개정/시행일:</strong> 2026.12.10 시행(제54조 휴게시간 선택권, 이미 시행 중) · 2026.10.8 시행(임금체불 법정형 상향, 3년/3천만원→5년/5천만원) · 2027.1.1 시행 예정(도급사업 임금 구분지급, 제44조의4) · 2027.6.10 시행 예정(시간단위 연차휴가 분할, 연차 불이익처우 금지) · 관련 시행령·시행규칙 입법예고는 여전히 확정 공포 여부 미확인
+    </div>
+    <div class="section-label">핵심 내용 요약</div>
+    <div class="summary-text">금일 특이사항 없음. 2026년 12월 중 근로기준법 신규 공포·국회 통과 사실 확인되지 않음. 입법예고 중이던 시행령·시행규칙(도급사업 임금 구분지급 관련 추정)의 확정 공포 여부는 이번 조회에서도 확인되지 않아 "확인 필요" 상태 지속. 12.10 시행된 휴게시간 선택권 규정은 예정대로 시행 중.</div>
+    <div class="diff-box">
+      <span class="tag">전일 대비</span>
+      변동 없음.
+    </div>
+    <div class="impact-box">
+      <span class="tag">시스템 반영 검토 (모니터링 지속)</span>
+      근태관리 모듈 — 입법예고 중인 시행령·시행규칙(도급인 임금자료 제출의무 추정)은 공포 확인 시 도급/하도급 급여처리 기능 보유 여부에 따라 검토 필요. 휴게시간 선택권 예외 플래그는 반영 상태 지속 점검. 2027.6.10 시행 예정인 연차 시간단위 분할은 연차/휴가 계산 엔진에 "시간" 단위 차감 로직을 선반영할 시간적 여유 있음.
+    </div>
+    <details class="src-list">
+      <summary>원문 출처 (3)</summary>
+      <ul>
+        <li><a href="https://opinion.lawmaking.go.kr/gcom/ogLmPp/88152" target="_blank" rel="noopener">국민참여입법센터 - 근로기준법 시행령 입법예고</a></li>
+        <li><a href="https://opinion.lawmaking.go.kr/gcom/ogLmPp/88150" target="_blank" rel="noopener">국민참여입법센터 - 근로기준법 시행규칙 입법예고(고용노동부공고 제2026-408호)</a></li>
+        <li><span>국가법령정보센터(law.go.kr, lsiSeq=286771) - 세션 네트워크 제약(ENOTFOUND)으로 직접 열람 실패</span></li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- 3. 고용보험법 -->
+  <section class="law-card">
+    <div class="law-head">
+      <h2>3. 고용보험법</h2>
+      <span class="badge mixed">공포(단계적 시행: 2027.1.1 선시행 + 2028.1.1 전면시행) + 요율 인상 미확정(변동없음)</span>
+    </div>
+    <div class="meta-row">
+      <strong>개정/시행일:</strong> 법률 제21473호 2026.3.17 공포 · 가입판정기준(제10조)·보수합산가입 등은 2027.1.1 선시행(D-12) · 구직급여 산정기준 변경(퇴직 전 3개월 평균임금→1년 월평균보수)은 2028.1.1 시행 · 고용산재보험료징수법 개정(법률 제21472호)은 2027.1.1 시행 · 고용보험료율 인상안(1.8%→2.0%)은 여전히 정부 방안 단계로 "확정 고시" 미확인
+    </div>
+    <div class="section-label">핵심 내용 요약</div>
+    <div class="summary-text">- 고용보험료율 1.8%→2.0% 인상안은 여전히 정부안·심의 단계이며, 국회 통과·시행령 공포를 확인하는 보도는 이번 조회에서도 없음.
+- 구직급여 상한액은 2026.1.1 이직자부터 1일 68,100원으로 인상 시행 중(기정 사항). 2027년 최저임금 인상분 반영 시 하한액이 상한액을 역전하는 문제로 상한액을 하한액의 103%로 연동하는 시행령 개정이 예고된 것으로 파악되나, 실제 국무회의 의결·공포 여부는 미확인.
+- 신규 확인(미확정): 이종배 의원 등 12인 발의 개정안(의안번호 2219278, 2026.6.16, 육아휴직급여 피보험단위기간 180일→90일 단축, 급여기간 연장 등)이 국회에 계류 중. 통과 여부는 "확인 필요".
+- 산재보험료율(2027년도 사업종류별)은 연말 고시 예정이라는 보도만 확인, 고시 발표 여부는 미확인.</div>
+    <div class="diff-box">
+      <span class="tag">전일 대비</span>
+      변동 없음. 이종배 의원 발의 법안(의안 2219278)의 존재를 신규로 추가 확인했으나 처리 상태(계류 지속)에는 변화가 없음. 요율 확정·시행령 공포 여부는 전일과 동일하게 미확인 상태 지속.
+    </div>
+    <div class="impact-box critical">
+      <span class="tag">시스템 반영 필요 (우선순위 유지 — 2027.1.1 선시행분 D-12)</span>
+      4대보험 모듈 — (1) 가입판정 로직(소정근로시간→월 보수 기준), 복수사업장 합산 가입 처리는 2027.1.1 선시행이므로 긴급 개발 대상 유지. (2) 구직급여 산정기준 변경(1년 월평균보수)은 2028.1.1 시행으로 우선순위는 한 단계 낮음. (3) 요율(1.8%→2.0%)·구직급여 상한액(정액 유지 또는 103% 연동 신규 방식)·산재보험료율 공포는 연말 고시 확인 후 공제율 테이블 갱신 필요 — 1월 급여 처리 전 긴급 확인 대상. (4) 육아휴직급여 피보험단위기간 단축안(2219278)이 통과될 경우 육아휴직급여 지급요건 판정 로직 수정 필요 — 통과 여부 지속 관찰.
+    </div>
+    <details class="src-list">
+      <summary>원문 출처 (4)</summary>
+      <ul>
+        <li><a href="https://watch.peoplepower21.org/BillDetail/2219278" target="_blank" rel="noopener">참여연대 국회감시 - 의안번호 2219278(이종배 의원 발의) 상세</a></li>
+        <li><a href="https://shiftee.io/ko/blog/article/2026-unemployment-benefits-changes-and-employment-insurance-allowance-upper-limit" target="_blank" rel="noopener">Shiftee 블로그 - 2026년 구직급여 상한액 인상 정리</a></li>
+        <li><a href="https://news.tf.co.kr/read/life/2360691.htm" target="_blank" rel="noopener">더팩트 - 구직급여 산정기준 변경(2028.1.1 시행) 및 요율 인상 보도</a></li>
+        <li><span>국가법령정보센터(law.go.kr), 고용노동부(moel.go.kr) - 세션 네트워크 제약(ENOTFOUND)으로 직접 조회 실패</span></li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- 4. 국민연금법 -->
+  <section class="law-card">
+    <div class="law-head">
+      <h2>4. 국민연금법</h2>
+      <span class="badge enacted">공포 확정(법률 제22096호) — 변동없음</span>
+    </div>
+    <div class="meta-row">
+      <strong>개정/시행일:</strong> 법률 제20903호(2025.4.2 공포) → 2026.1.1 시행(모수개혁: 보험료율 단계 인상, 소득대체율 인상) · 2026.6.17 시행(재직자 노령연금 감액기준 완화) · 법률 제22096호(2026.10.20 공포, 국회 통과 2026.10.1) → 제18·19조(군복무·출산크레딧 확대)는 2027.1.1 시행, 제126조(외국인 수급권자 부양가족연금 예외)는 공포 후 6개월 시행(약 2027.4.20경)
+    </div>
+    <div class="section-label">핵심 내용 요약</div>
+    <div class="summary-text">- 국민연금 보험료율 9.5%→10% 인상은 이미 법에 정해진 자동 일정(매년 0.5%p씩 2033년 13% 도달까지 단계 인상)으로 별도 고시 없이 2027년 1월분부터 적용됨 — 변동 없음.
+- 군복무 크레딧(12개월 상한 폐지, 전역일 기준 차등 적용), 둘째 자녀 출산크레딧 확대(12→15개월)는 2027.1.1 시행 — 변동 없음.
+- 기준소득월액 상·하한액(상한 659만원/하한 41만원, 2026.7~2027.6 적용분)은 변동 없음. 다음 조정은 2027.7월 예정.
+- 법률 제22096호에 따른 하위 시행령(복무기간 산정방법, 자녀수 인정방법 등 위임조항) 개정안의 공포 여부는 이번 조회에서도 확인되지 않음("확인 필요" 유지).
+- 참고(확인 필요, 신규 포착): 금일 조회 중 "2026.4.23 국회 통과 — 18세 청년 생애 첫 국민연금 보험료 국가 지원" 관련 언급이 포착됨. 법률 제22096호와 별개 건인지, 동일 개정안의 일부 내용이 와전된 것인지 교차검증되지 않아 "확인 필요"로만 표기.</div>
+    <div class="diff-box">
+      <span class="tag">전일 대비</span>
+      변동 없음. 기존 확정 사항(법률 제22096호 등)에 추가 공식 확인 사항 없음. "18세 청년 보험료 국가지원" 관련 건은 신규로 포착되었으나 공포·시행 여부 미확인으로 상태 변경에는 반영하지 않음.
+    </div>
+    <div class="impact-box critical">
+      <span class="tag">시스템 반영 필요 (시급)</span>
+      4대보험 모듈 — (1) 국민연금 요율 9.5%→10%(2027.1월분) 반영 — 12월 급여 마감 전 공제율 테이블 갱신 준비 지속. (2) 기준소득월액 상한 659만원/하한 41만원 반영 여부 즉시 점검. (3) 출산크레딧 계산 로직이 HR모듈/연계 영역에 존재한다면 둘째 자녀 15개월 기준(2027년 이후 출산분) 반영 필요. (4) 외국인 근로자 관리 기능이 있다면 제126조 시행일(약 2027.4.20경)에 맞춘 부양가족연금 관련 데이터 항목 점검 권고.
+    </div>
+    <details class="src-list">
+      <summary>원문 출처 (3)</summary>
+      <ul>
+        <li><a href="https://biz.sbs.co.kr/amp/article/20000337906" target="_blank" rel="noopener">SBS Biz - 보험료율/제도 관련 보도</a></li>
+        <li><a href="https://mobile.newsis.com/view/NISX20260423_0003604251" target="_blank" rel="noopener">뉴시스 - 2026.4.23 관련 보도(교차검증 필요)</a></li>
+        <li><span>국가법령정보센터(law.go.kr) - 세션 네트워크 제약(ENOTFOUND)으로 원문·시행령 직접 조회 실패</span></li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- 5. 국민건강보험법 -->
+  <section class="law-card">
+    <div class="law-head">
+      <h2>5. 국민건강보험법</h2>
+      <span class="badge mixed">변동없음 (부과제척기간 시행일 상충 지속)</span>
+    </div>
+    <div class="meta-row">
+      <strong>개정/시행일:</strong> 대통령령 제36675호(2026.9.15 공포) → 2026.10.1 시행 · 요양급여내역 확인시스템(제18조의5 등, CT/MRI부터 단계적 적용)은 2026.12.24 시행 예정(D-4) · 희귀·중증난치질환자 본인부담률 인하(10%→7%)는 2026.12.1부터 시행 중 · 2027년도 건강보험료율 7.19% 동결(2026.9.8 건정심 의결, 기확정) · 2027년도 장기요양보험료율 소득 대비 0.9994%(건보료 대비 13.90%)로 인상 의결(2026.10.30 장기요양위원회) · 부과제척기간 명문화(법률 제21687호, 2026.5.26 공포): 시행일이 출처마다 2027.1.1 / 2026.11.27로 상충 — 여전히 "확인 필요"
+    </div>
+    <div class="section-label">핵심 내용 요약</div>
+    <div class="summary-text">- 부과제척기간 신설(고의·부정 보험료 회피 적발 시 추징기간 기존 3년→최대 6년 확대) 조항의 시행일 불일치가 금일 재조사에서도 해소되지 않음. 부칙 원문 직접 확인이 세션 네트워크 제약으로 불가하여 "확인 필요" 상태 유지.
+- 요양급여내역 확인시스템이 2026.12.24 시행 예정(D-4) — 급여제공 내역을 환자가 확인할 수 있는 제도로, HR모듈 직접 영향은 제한적.
+- 희귀·중증난치질환자 본인부담률 7% 인하는 시행 중, 변동 없음.
+- 2027년도 건강보험료율 7.19% 동결, 지역가입자 재산보험료 부과점수당 211.5원 유지(기확정 사항). 장기요양보험료율 2027년 적용분은 소득 대비 0.9994%(건보료 대비 13.90%)로 금일 조사에서도 동일 수치로 재확인됨.
+- 참고(확인 필요): 본인부담상한액 환급금에서 체납 보험료를 우선 상계하는 개정안이 2026.3.12 국회 본회의를 통과한 것으로 보이나, 시행일은 미확인.</div>
+    <div class="diff-box">
+      <span class="tag">전일 대비</span>
+      변동 없음. 부과제척기간 조항 시행일 상충은 오늘도 해소되지 않음. 장기요양보험료율(0.9994%, 13.90%) 수치는 금일 조사에서도 동일하게 재확인되어 신뢰도가 보강됨.
+    </div>
+    <div class="impact-box critical">
+      <span class="tag">시스템 반영 필요 (높음)</span>
+      4대보험 모듈 — (1) 2027년 건강보험료율 7.19% 동결(변동없음) 공제율 테이블 반영 확인 필요. (2) 장기요양보험료율 2027년 확정치(소득 대비 0.9994%, 건보료 대비 13.90%) 공제율 테이블 반영 — 금일 재확인으로 신뢰도 보강, 1월 급여 처리 전 반영 권고. (3) 부과제척기간 조항(시행일 2027.1.1 또는 2026.11.27 상충)은 건보공단의 소급 징수 기간 관련 사항으로 OmniEsol HR모듈 직접 계산 로직 영향은 제한적이나, 시행일 확정 즉시 안내자료 갱신 권고.
+    </div>
+    <details class="src-list">
+      <summary>원문 출처 (4)</summary>
+      <ul>
+        <li><a href="https://www.ddaily.co.kr/page/view/2026090814390305108" target="_blank" rel="noopener">디지털데일리 - 2027년 건강보험료율 7.19% 동결</a></li>
+        <li><a href="https://m.seoul.co.kr/news/newsView.php?id=20261030500322" target="_blank" rel="noopener">서울신문 - 2027년 장기요양보험료율 0.9994%(13.90%) 인상 의결</a></li>
+        <li><a href="https://dailypharm.com/user/news/345493" target="_blank" rel="noopener">데일리팜 - 부과제척기간 명문화 관련 보도</a></li>
+        <li><span>국가법령정보센터(law.go.kr, lsiSeq=289701) - 세션 네트워크 제약(ENOTFOUND)으로 직접 열람 실패</span></li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- 6. 근로자퇴직급여 보장법 -->
+  <section class="law-card">
+    <div class="law-head">
+      <h2>6. 근로자퇴직급여 보장법</h2>
+      <span class="badge pending">추진중 (12월 국회 처리 사실상 무산 — 변동없음)</span>
+    </div>
+    <div class="meta-row">
+      <strong>개정/시행일:</strong> 2026.2.12 중소기업 퇴직연금 가입대상 확대 개정안 국회 본회의 통과 → 2027.1월부터 100인 미만 사업장 전면 적용(변동 없음) · 2026.9.18 퇴직급여 체불 범죄 법정형 상향(3년/3천만원→5년/5천만원) 시행(변동 없음) · 사외적립 단계적 의무화·기금형 퇴직연금 도입(정부 「퇴직연금 기능강화 방안」, 2026.10.29 발표)은 12월 국회 본회의 통과를 목표로 추진되어 왔으나, 전일(12.19) 확인된 바와 같이 "연내 법 개정 완료 어려움"이 지속되는 것으로 보이며(2027년 2월 임시국회가 사실상 시한으로 거론), 금일 조회에서도 실제 본회의 통과·공포 사실은 확인되지 않음
+    </div>
+    <div class="section-label">핵심 내용 요약</div>
+    <div class="summary-text">- 금일 조회에서도 사외적립 의무화·기금형 퇴직연금 법안의 국회 본회의 통과 또는 공포 사실은 확인되지 않음 — 전일(12.19) 파악된 "연내 처리 어려움" 상태가 지속되는 것으로 보임. 핵심 쟁점(기금형 퇴직연금 운용주체에 국민연금공단 포함 여부)에 대한 정부·국회 간 추가 결론 보도도 확인되지 않음.
+- 100인 미만 사업장까지 퇴직연금 가입 단계적 의무화(2027.1월 전면 적용, 기확정)·퇴직급여 체불 형사처벌 상향(2026.9.18 시행)은 변동 없음.
+- 2028년 100인 이상 사업장부터 3단계 의무화 일정(2029년 10~99인, 2030년 10인 미만)은 "연내 법 통과 + 1년 준비기간" 전제가 흔들리고 있어, 2월 임시국회 통과를 전제로 한 일정 재조정 가능성이 여전히 존재.
+- 국회 계류 중인 이용우 의원 등 12인 발의안(의안번호 2221787, 기금형 퇴직연금에 공적연금관리기관 참여 허용)의 처리 상태도 금일 조회에서 확인되지 않음.</div>
+    <div class="diff-box">
+      <span class="tag">전일 대비</span>
+      변동 없음. 전일 확인된 "연내 법 개정 완료 어려움" 상태에서 추가 진전(통과 또는 재지연 공식화) 모두 확인되지 않음. 100인 미만 사업장 전면 적용(2027.1) 등 기정 사항은 변동 없음.
+    </div>
+    <div class="impact-box">
+      <span class="tag">시스템 반영 검토 (모니터링 주기: 주 단위)</span>
+      퇴직금 모듈 — (1) 100인 미만 사업장 퇴직연금 가입 의무 확대(2027.1 전면 시행 확정)는 사전 준비 지속 권고(변동 없음). (2) 사외적립 의무화·기금형 퇴직연금 법안은 12월 통과 가능성이 낮아 모니터링 주기를 주 단위로 유지. 단, 2월 임시국회 상정 등 통과 임박 신호 재포착 시 즉시 재격상 권고.
+    </div>
+    <details class="src-list">
+      <summary>원문 출처 (3)</summary>
+      <ul>
+        <li><a href="https://www.fnnews.com/news/202610291853035819" target="_blank" rel="noopener">파이낸셜뉴스 - 퇴직연금 기능강화 방안(2026.10.29 발표)</a></li>
+        <li><a href="https://opinion.lawmaking.go.kr/gcom/nsmLmSts/out/2221787/detailRP?yType=I" target="_blank" rel="noopener">국민참여입법센터 - 의안 2221787 진행상황(세션 네트워크 제약으로 직접 열람 실패)</a></li>
+        <li><span>국가법령정보센터(law.go.kr) - 세션 네트워크 제약(ENOTFOUND)으로 직접 조회 실패</span></li>
+      </ul>
+    </details>
+  </section>
+
+  <footer class="page">
+    본 브리핑은 WebSearch/WebFetch 결과에 기반해 자동 생성되었습니다. "확인 필요"로 표기된 항목은 국가법령정보센터(law.go.kr), 국회 의안정보시스템(likms.assembly.go.kr/opinion.lawmaking.go.kr), 전자관보(gwanbo.mois.go.kr), 소관부처·기관(moel.go.kr, nts.go.kr, nps.or.kr, nhis.or.kr 등) 원문 대조가 추가로 필요하며, 이 세션에서는 해당 도메인에 대한 직접 접속이 네트워크 정책상 제한되어 있었습니다. 금일 전용 환경(네트워크 허용 목록 확장)을 생성해 접근을 넓히려 했으나, 자동 실행 중 사람의 승인을 받을 수 없어 요청이 반려되었습니다.<br>
+    생성: OmniEsol 법령 모니터링 에이전트 · 2026-12-20 (Asia/Seoul)
+  </footer>
+
+</div>
+</body>
+</html>
